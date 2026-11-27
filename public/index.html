@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1c45">
+  <title>Clasificador de radiografías de tórax / Chest X-ray classifier</title>
+  <meta name="description" content="Proyecto educativo que clasifica radiografías de tórax en tu navegador, sin enviar imágenes. No sustituye un diagnóstico. / Educational project that classifies chest X-rays in your browser, with no uploads. Not a substitute for diagnosis.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/app.mjs"></script>
+</head>
+<body>
+  <div class="contenedor">
+
+    <header class="cabecera">
+      <div class="marca">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" focusable="false">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/>
+            <polyline points="10,34 22,34 27,22 34,44 40,28 44,34 54,34" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="titulos">
+          <h1>Clasificador de radiografías de tórax</h1>
+          <p class="sub">Proyecto educativo · normal/neumonía</p>
+          <p class="caps" lang="en">EDUCATIONAL CHEST X-RAY CLASSIFIER: NORMAL/PNEUMONIA</p>
+        </div>
+      </div>
+      <div id="pildora" class="pildora" role="status">
+        <span class="punto" aria-hidden="true"></span>
+        <span id="pildora-texto"><span class="es">Cargando modelo</span> / <span class="en" lang="en">Loading model</span></span>
+      </div>
+    </header>
+
+    <section class="tarjeta doble aviso-caja" role="note" aria-label="Aviso importante / Important notice">
+      <div>
+        <p class="aviso-texto"><strong>PROYECTO EDUCATIVO: no está pensado para diagnosticar.</strong>
+          No puede verificar que la imagen sea una radiografía de tórax infantil; si no lo es, el resultado no tendría validez. Un porcentaje alto no implica acierto.</p>
+        <p class="priv">Tus imágenes <strong>no se envían a ningún servidor</strong>: se procesan aquí y se descartan al salir.</p>
+      </div>
+      <div lang="en">
+        <p class="aviso-texto"><strong>EDUCATIONAL PROJECT: not intended for diagnosis.</strong>
+          It cannot verify the image is a child's chest X-ray; otherwise the result is not meaningful. A high percentage does not mean it is correct.</p>
+        <p class="priv">Your images <strong>are never uploaded</strong>: they are processed here and discarded when you leave.</p>
+      </div>
+    </section>
+
+    <div id="alerta" class="alerta oculto" role="alert">
+      <p><strong id="alerta-texto"></strong></p>
+      <ul id="alerta-lista"></ul>
+      <p>Prueba con una radiografía JPG o PNG (8 bits, sin transparencia).
+         / <span class="en" lang="en">Try a JPG or PNG X-ray (8-bit, no transparency).</span></p>
+      <button id="btn-otra" type="button"><span class="etiqueta"><span class="es">Elegir otra imagen…</span><span class="en" lang="en">Choose another image…</span></span></button>
+    </div>
+
+    <main class="tres">
+
+      <section class="tarjeta panel" aria-labelledby="t-carga">
+        <h2 id="t-carga"><span class="es">Cargar imágenes</span> / <span class="en" lang="en">Load images</span></h2>
+        <div class="estado" aria-live="polite">
+          <span id="estado-texto"><span class="es">Cargando el modelo…</span> / <span class="en" lang="en">Loading the model…</span></span>
+          <progress id="prog-modelo" max="1" value="0" aria-label="Progreso de carga del modelo / Model loading progress"></progress>
+        </div>
+
+        <div class="barra-controles">
+          <button id="btn-abrir" class="primario" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="etiqueta"><span class="es">Abrir imágenes…</span><span class="en" lang="en">Open images…</span></span>
+          </button>
+          <button id="btn-exportar" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="etiqueta"><span class="es">Exportar a CSV</span><span class="en" lang="en">Export to CSV</span></span>
+          </button>
+          <button id="btn-limpiar" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M10 7V5h4v2m-8 0 1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="etiqueta"><span class="es">Limpiar lista</span><span class="en" lang="en">Clear list</span></span>
+          </button>
+        </div>
+        <input id="archivos" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden>
+
+        <div id="zona" class="zona" tabindex="0" role="button" aria-disabled="true"
+             aria-label="Zona para soltar imágenes JPG o PNG, o pulsar para elegirlas / Drop zone for JPG or PNG images, or click to browse">
+          <span>Arrastra aquí tus JPG o PNG (8 bits, sin transparencia) o pulsa para elegir</span>
+          <span class="en" lang="en">Drop JPG/PNG images here (8-bit, no transparency) or browse</span>
+        </div>
+      </section>
+
+      <section class="tarjeta panel" aria-labelledby="t-imagen">
+        <h2 id="t-imagen"><span class="es">Imagen cargada</span> / <span class="en" lang="en">Loaded image</span></h2>
+        <p id="sin-imagen" class="vacio">Aún no hay imagen. / <span class="en" lang="en">No image yet.</span></p>
+        <img id="vista-original" class="oculto" alt="Imagen cargada / Loaded image">
+        <figure id="fig-modelo" class="oculto">
+          <canvas id="vista-modelo" width="128" height="128" aria-label="Imagen tal como la ve el modelo / Image as the model sees it"></canvas>
+          <figcaption id="leyenda-modelo"></figcaption>
+        </figure>
+      </section>
+
+      <section class="tarjeta panel" aria-labelledby="t-resultado">
+        <h2 id="t-resultado"><span class="es">Resultado</span> / <span class="en" lang="en">Result</span></h2>
+        <p id="nombre-archivo" class="nombre"></p>
+        <p id="resultado" class="resultado" aria-live="polite">-</p>
+        <p id="nota" class="nota"></p>
+        <div id="barras" class="barras"></div>
+        <h3><span class="es">Avisos sobre esta imagen</span> / <span class="en" lang="en">Warnings about this image</span></h3>
+        <ul id="avisos" class="lista-avisos"><li>Sin avisos. / <span class="en" lang="en">No warnings.</span></li></ul>
+      </section>
+
+    </main>
+
+    <section class="tarjeta tabla-caja" aria-label="Resultados / Results">
+      <table id="tabla">
+        <caption class="solo-lectores">Resultados de las imágenes procesadas / Results of the processed images</caption>
+        <thead id="tabla-cabecera"></thead>
+        <tbody id="tabla-cuerpo"></tbody>
+      </table>
+    </section>
+
+    <footer class="tarjeta pie-pagina">
+      <div class="doble">
+        <div>
+          <h2>Créditos y reconocimientos</h2>
+          <p>Se apoya en el trabajo de otras personas, a quienes se debe el mérito:</p>
+          <ul>
+            <li><strong>Datos:</strong> PneumoniaMNIST (MedMNIST v2; Yang et al., <em>Sci. Data</em>, 2023), derivado de las radiografías pediátricas de Kermany et al. (<em>Cell</em>, 2018; doi 10.1016/j.cell.2018.02.010). Ambos, CC BY 4.0.</li>
+            <li><strong>Red:</strong> ResNet-18 (He et al., 2016), preentrenada en ImageNet, vía PyTorch y torchvision.</li>
+            <li><strong>Motor:</strong> ONNX Runtime Web (Microsoft; licencia MIT).</li>
+          </ul>
+          <h2>Alcance y limitaciones</h2>
+          <ul>
+            <li>Proyecto educativo, no sanitario: no está pensado para diagnosticar.</li>
+            <li>Se entrenó solo con radiografías de tórax infantiles de una fuente; puede no funcionar bien con adultos, otros equipos o proyecciones, ni con imágenes que no sean de tórax.</li>
+            <li>No reconoce el tipo de imagen: siempre responde con una de las dos clases, aunque sea otra cosa.</li>
+            <li>Un porcentaje alto no implica acierto. El umbral de «no concluyente» (70 %) es orientativo, sin calibrar.</li>
+            <li>Solo JPG/PNG de 8 bits, sin transparencia; no admite DICOM.</li>
+          </ul>
+        </div>
+        <div lang="en">
+          <h2>Credits and acknowledgments</h2>
+          <p>Built on the work of others, who deserve the credit:</p>
+          <ul>
+            <li><strong>Data:</strong> PneumoniaMNIST (MedMNIST v2; Yang et al., <em>Sci. Data</em>, 2023), derived from Kermany et al.'s pediatric X-rays (<em>Cell</em>, 2018; doi 10.1016/j.cell.2018.02.010). Both CC BY 4.0.</li>
+            <li><strong>Network:</strong> ResNet-18 (He et al., 2016), ImageNet-pretrained, via PyTorch and torchvision.</li>
+            <li><strong>Engine:</strong> ONNX Runtime Web (Microsoft, MIT license).</li>
+          </ul>
+          <h2>Scope and limitations</h2>
+          <ul>
+            <li>Educational project, not a medical device: not intended for diagnosis.</li>
+            <li>Trained only on children's chest X-rays from one source; it may not perform well on adults, other equipment or views, or non-chest images.</li>
+            <li>It cannot tell what the image is: it always picks one of the two classes, even for something else.</li>
+            <li>A high percentage does not mean it is right. The 70 % "inconclusive" cutoff is a rough, uncalibrated guide.</li>
+            <li>Only 8-bit JPG/PNG without transparency; DICOM (.dcm) is not supported.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="autor"><span>Desarrollado por <b>Mauricio Niño Gamboa</b> · Noviembre 2026</span>
+        <span class="separador" aria-hidden="true">/</span>
+        <span lang="en">Developed by <b>Mauricio Niño Gamboa</b> · November 2026</span></p>
+      <p id="pie" class="pie-modelo">Modelo: aún no cargado. / <span class="en" lang="en">Model: not loaded yet.</span></p>
+    </footer>
+
+  </div>
+</body>
+</html>

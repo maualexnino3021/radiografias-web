@@ -1,0 +1,4 @@
+Esta carpeta se rellena con: python tools/exportar_onnx.py
+  modelo.json                  metadatos y huella SHA-256 del modelo
+  blobs/modelo-<huella>.onnx   el modelo (unos 45 MB)
+Mientras no exista modelo.json, la pagina muestra "falta model/modelo.json" y no clasifica nada.

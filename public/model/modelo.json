@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "archivo": "blobs/modelo-808dfeb8712b.onnx",
+  "sha256": "808dfeb8712bd87e74fded7a2316be0a7e31dfb53a386deed5546fe37db2d481",
+  "bytes": 44700648,
+  "entrada": "input",
+  "salida": "logits",
+  "size": 128,
+  "clases": [
+    "normal",
+    "neumonia"
+  ],
+  "umbral": 0.7,
+  "origen_pth_sha256": "5e9a5dffa3b7109ee80bd2e3e25337b3cd199da8bee98410e6e443c577f42298",
+  "fecha_utc": "2026-11-22T19:28:49Z"
+}

@@ -1,0 +1,33 @@
+# --- Secretos y configuracion local (nunca se suben) ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+.vercel/
+.npmrc
+
+# --- Entornos y dependencias ---
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# --- Datos, modelos de entrenamiento e imagenes: no deben subirse ---
+datos/
+models/
+*.pth
+*.pt
+*.npz
+imagenes_web/
+ejemplos/
+*.dcm
+
+# --- Salidas locales ---
+*.csv
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+ONNX Runtime Web 1.31.1 (autoalojado: no se carga nada desde CDN)
+Origen:   paquete npm "onnxruntime-web@1.31.1" (carpeta dist/), publicado el 2026-10-26
+Licencia: MIT (campo "license" de su package.json) - https://github.com/microsoft/onnxruntime
+Archivos: ort.wasm.min.mjs, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm
+Verificacion: sha256sum -c SHA256SUMS.txt   (o: Get-FileHash <archivo> -Algorithm SHA256 en PowerShell)
+Para actualizar: npm install onnxruntime-web@<version> en una carpeta temporal, copiar esos 3 archivos a una
+carpeta nueva public/vendor/ort-<version>/, cambiar la ruta en js/app.mjs y vercel.json, y regenerar las huellas.
+No uses versiones publicadas hace menos de 14 dias.
