@@ -22,7 +22,7 @@ Las imágenes **no salen del equipo** de quien usa la página.
 - **Favicon:** `favicon.svg`, `favicon.ico`, `favicon-32.png` y `apple-touch-icon.png` (logo de pulso dorado sobre marino), todos propios del mismo origen, sin recursos externos.
 - **Textos breves y de tono amable**, en español y en inglés natural (no traducido palabra por palabra). Cada texto se redujo por debajo del 81 % de su longitud anterior; el conjunto quedó en torno al 73 %.
 - **Sin contador de visitas ni analítica** de ningún tipo.
-- **Pie con autoría:** «Desarrollado por Mauricio Niño Gamboa · Noviembre 2026 / Developed by Mauricio Niño Gamboa · November 2026», créditos de terceros y limitaciones. Para cambiar el nombre o la fecha, edita el `<footer>` de `public/index.html`.
+- **Pie con autoría:** «Desarrollado por Mauricio Niño Gamboa · Diciembre 2026 / Developed by Mauricio Niño Gamboa · December 2026», créditos de terceros y limitaciones. Para cambiar el nombre o la fecha, edita el `<footer>` de `public/index.html`.
   Ese pie hace **público tu nombre** en el sitio desplegado. No incluye correo, teléfono ni dirección.
 
 ## Estructura
