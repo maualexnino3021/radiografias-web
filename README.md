@@ -1,5 +1,7 @@
 # Clasificador de radiografías de tórax (versión web, proyecto educativo)
 
+**Demo / Live demo:** https://radiografias-web.vercel.app
+
 Clasifica radiografías de tórax como **normal** o **neumonía** con una red ResNet-18 entrenada con PneumoniaMNIST.
 Corre **dentro del navegador** (ONNX Runtime Web): no hay servidor propio, ni base de datos, ni claves, ni variables de entorno.
 Las imágenes **no salen del equipo** de quien usa la página.
